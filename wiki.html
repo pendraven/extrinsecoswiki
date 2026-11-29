@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wiki</title>
+<style>
+:root{--ac:#c0392b;--tx:#e6e6ee;--ln:#e0a458;--ti:#fff;--pb:#3a3a55;--pr:14px;--pw:1100px;--bl:6px;--pn:rgba(13,13,20,.82);--mn:rgba(10,10,16,.92)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:17px/1.7 Georgia,"Times New Roman",serif;min-height:100vh}
+a{color:var(--ln)}h1,h2,h3{color:var(--ti);line-height:1.2;font-family:"Trebuchet MS",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:20;background:var(--mn);backdrop-filter:blur(var(--bl));border-bottom:2px solid var(--ac);display:flex;align-items:center;gap:18px;padding:8px 20px;flex-wrap:wrap;font-family:"Trebuchet MS",system-ui,sans-serif}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ti);font-weight:700;font-size:20px;text-decoration:none}.brand img{height:36px}
+nav{display:flex;gap:2px;flex-wrap:wrap;flex:1}nav>div{position:relative}
+nav a.t{display:block;padding:8px 12px;color:var(--tx);text-decoration:none;border-radius:6px}nav a.t:hover{background:rgba(255,255,255,.08)}
+.dd{display:none;position:absolute;left:0;top:100%;min-width:180px;background:var(--mn);border:1px solid var(--pb);border-radius:8px;padding:4px}nav>div:hover .dd,nav>div:focus-within .dd{display:block}
+.dd a{display:block;padding:6px 10px;color:var(--tx);text-decoration:none;border-radius:6px}.dd a:hover{background:rgba(255,255,255,.08)}
+.sw{position:relative}.sw input{background:rgba(255,255,255,.08);border:1px solid var(--pb);border-radius:20px;padding:7px 14px;color:var(--tx);width:200px;font:inherit}
+#sg{position:absolute;right:0;top:110%;width:300px;background:var(--mn);border:1px solid var(--pb);border-radius:10px;display:none;overflow:hidden}
+#sg a{display:block;padding:8px 12px;color:var(--tx);text-decoration:none;border-bottom:1px solid var(--pb)}#sg a:hover{background:rgba(255,255,255,.08)}
+.box{max-width:var(--pw);margin:26px auto;background:var(--pn);backdrop-filter:blur(var(--bl));border:1px solid var(--pb);border-radius:var(--pr);padding:30px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.bc{font:14px system-ui;opacity:.8;margin-bottom:10px}.bc a{text-decoration:none}
+.pg{display:grid;grid-template-columns:1fr 290px;gap:28px}.pg.solo{grid-template-columns:1fr}
+.info{border:1px solid var(--pb);border-radius:10px;overflow:hidden;align-self:start;background:rgba(0,0,0,.25);font:15px/1.4 system-ui}
+.info h3{margin:0;padding:10px;text-align:center;background:var(--ac)}.info img{width:100%;display:block}
+.info div{display:flex;gap:10px;padding:8px 12px;border-top:1px solid var(--pb)}.info b{flex:0 0 38%;color:var(--ti)}
+.cover{width:100%;max-height:340px;object-fit:cover;border-radius:10px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:14px 0}
+.card{display:block;border:1px solid var(--pb);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--tx);background:rgba(0,0,0,.25)}.card:hover{border-color:var(--ac)}
+.card img{width:100%;height:130px;object-fit:cover;display:block}.card span{display:block;padding:10px 12px;font:14px/1.4 system-ui}.card b{display:block;color:var(--ti);font-size:16px}
+.body img{max-width:100%;border-radius:8px}.body table{border-collapse:collapse;max-width:100%}.body td,.body th{border:1px solid var(--pb);padding:6px 10px}
+.body blockquote{margin:1em 0;padding:.4em 1em;border-left:4px solid var(--ac);background:rgba(255,255,255,.04)}.body iframe{max-width:100%;border:0}
+.tag{display:inline-block;font:13px system-ui;border:1px solid var(--pb);border-radius:20px;padding:2px 10px;margin:2px}
+@media(max-width:800px){.pg{grid-template-columns:1fr}.box{margin:12px;padding:18px}.sw input{width:140px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+</style></head><body>
+<header id="hd"></header><main id="mn"><div class="box">Carregando…</div></main>
+<script>
+const DEF={nome:"Minha Wiki",bgColor:"#0b0b10",bgColor2:"#1a1a2e",angle:160,bgSize:"cover",panel:"#0d0d14",opacity:.82,border:"#3a3a55",radius:14,width:1100,blur:6,accent:"#c0392b",text:"#e6e6ee",link:"#e0a458",title:"#ffffff",menu:"#0a0a10"};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rgba=(h,a)=>{h=(h||"#000").replace("#","");if(h.length==3)h=[...h].map(c=>c+c).join("");const n=parseInt(h,16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+function clean(html){const d=new DOMParser().parseFromString(html||"","text/html");d.querySelectorAll("script,style,object,embed,form,link,meta,base").forEach(e=>e.remove());d.querySelectorAll("iframe").forEach(f=>{if(!/^https:\/\/(www\.youtube\.com|www\.youtube-nocookie\.com|player\.vimeo\.com)\//.test(f.src))f.remove()});d.querySelectorAll("*").forEach(e=>[...e.attributes].forEach(a=>{if(/^on/i.test(a.name)||(/^(href|src)$/i.test(a.name)&&/^\s*(javascript|data):/i.test(a.value)&&!/^data:image\//i.test(a.value)))e.removeAttribute(a.name)}));return d.body.innerHTML}
+let D={settings:{},categories:[],pages:[]},s=DEF;
+const cat=id=>D.categories.find(c=>c.id===id),url=p=>"/wiki/"+(cat(p.cat)?.slug||"p")+"/"+p.slug;
+const plain=h=>new DOMParser().parseFromString(h||"","text/html").body.textContent;
+function apply(){s={...DEF,...D.settings};const r=document.documentElement.style;
+ [["ac",s.accent],["tx",s.text],["ln",s.link],["ti",s.title],["pb",s.border],["pr",s.radius+"px"],["pw",s.width+"px"],["bl",s.blur+"px"],["pn",rgba(s.panel,s.opacity)],["mn",rgba(s.menu,.92)]].forEach(([k,v])=>r.setProperty("--"+k,v));
+ const rep=s.bgSize==="repeat",img=s.bgImage?`url(${s.bgImage}) center/${rep?"auto":s.bgSize} ${rep?"repeat":"no-repeat"} fixed,`:"";
+ document.body.style.background=img+`linear-gradient(${s.angle}deg,${s.bgColor},${s.bgColor2}) fixed`;document.title=s.nome}
+function head(){const top=D.categories.filter(c=>!c.parent).sort((a,b)=>(a.order||0)-(b.order||0));
+ $("#hd").innerHTML=`<a class="brand" href="/wiki">${s.logo?`<img src="${esc(s.logo)}" alt="">`:""}${esc(s.nome)}</a><nav>${top.map(c=>{const k=D.categories.filter(x=>x.parent===c.id).sort((a,b)=>(a.order||0)-(b.order||0));return`<div><a class="t" href="/wiki/${c.slug}">${esc(c.icon||"")} ${esc(c.name)}</a>${k.length?`<div class="dd">${k.map(x=>`<a href="/wiki/${x.slug}">${esc(x.icon||"")} ${esc(x.name)}</a>`).join("")}</div>`:""}</div>`}).join("")}</nav><div class="sw"><form id="sf"><input id="q" placeholder="Pesquisar…" autocomplete="off" aria-label="Pesquisar"></form><div id="sg"></div></div>`;
+ const f=(q)=>{q=q.toLowerCase();return D.pages.map(p=>({p,sc:(p.title.toLowerCase().includes(q)?3:0)+((p.tags||[]).join(" ").toLowerCase().includes(q)?2:0)+((p.desc||"").toLowerCase().includes(q)?1:0)+(plain(p.content).toLowerCase().includes(q)?1:0)})).filter(x=>x.sc).sort((a,b)=>b.sc-a.sc).map(x=>x.p)};window.find2=f;
+ $("#q").oninput=e=>{const v=e.target.value.trim(),g=$("#sg");if(v.length<2){g.style.display="none";return}const r=f(v).slice(0,6);g.innerHTML=r.map(p=>`<a href="${url(p)}">${esc(p.title)}</a>`).join("")||`<a>Nada encontrado</a>`;g.style.display="block"};
+ $("#sf").onsubmit=e=>{e.preventDefault();location.href="/wiki/busca?q="+encodeURIComponent($("#q").value)};
+ document.onclick=e=>{if(!e.target.closest(".sw"))$("#sg").style.display="none"}}
+const card=p=>`<a class="card" href="${url(p)}">${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:""}<span><b>${esc(p.title)}</b>${esc(p.desc||"")}</span></a>`;
+const box=h=>`<div class="box">${h}</div>`;
+const nf=()=>box(`<h1>Página não encontrada</h1><p>Esse endereço não existe (ainda).</p><a href="/wiki">Voltar ao início</a>`);
+function home(){const rec=[...D.pages].sort((a,b)=>b.updated-a.updated).slice(0,8),top=D.categories.filter(c=>!c.parent);
+ return box(`<div class="body">${clean(s.home)||`<h1>Bem-vindo à ${esc(s.nome)}</h1>`}</div>${top.length?`<h2>Categorias</h2><div class="grid">${top.map(c=>`<a class="card" href="/wiki/${c.slug}">${c.image?`<img src="${esc(c.image)}" alt="">`:""}<span><b>${esc(c.icon||"")} ${esc(c.name)}</b>${esc(c.desc||"")}</span></a>`).join("")}</div>`:""}${rec.length?`<h2>Páginas recentes</h2><div class="grid">${rec.map(card).join("")}</div>`:""}`)}
+function catV(c){const ids=[c.id,...D.categories.filter(x=>x.parent===c.id).map(x=>x.id)],ps=D.pages.filter(p=>ids.includes(p.cat)),kids=D.categories.filter(x=>x.parent===c.id);
+ return box(`<div class="bc"><a href="/wiki">Início</a> › ${esc(c.name)}</div><h1>${esc(c.icon||"")} ${esc(c.name)}</h1><p>${esc(c.desc||"")}</p>${kids.length?`<div class="grid">${kids.map(k=>`<a class="card" href="/wiki/${k.slug}"><span><b>${esc(k.name)}</b>${esc(k.desc||"")}</span></a>`).join("")}</div>`:""}<div class="grid">${ps.map(card).join("")||"<p>Ainda não há páginas aqui.</p>"}</div>`)}
+function pageV(p){const c=cat(p.cat),ch=p.type==="personagem"||(p.fields||[]).length;
+ const info=ch?`<aside class="info"><h3>${esc(p.title)}</h3>${p.cover?`<img src="${esc(p.cover)}" alt="">`:""}${(p.fields||[]).filter(f=>f.v).map(f=>`<div><b>${esc(f.k)}</b><span>${esc(f.v)}</span></div>`).join("")}</aside>`:"";
+ return box(`<div class="bc"><a href="/wiki">Início</a>${c?` › <a href="/wiki/${c.slug}">${esc(c.name)}</a>`:""} › ${esc(p.title)}</div><div class="pg ${ch?"":"solo"}"><article><h1>${esc(p.title)}</h1>${!ch&&p.cover?`<img class="cover" src="${esc(p.cover)}" alt="">`:""}<div class="body">${clean(p.content)}</div><p>${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</p><small>Atualizada em ${new Date(p.updated).toLocaleDateString("pt-BR")}</small></article>${info}</div>`)}
+function searchV(q){const r=q?find2(q):[];return box(`<div class="bc"><a href="/wiki">Início</a> › Pesquisa</div><h1>Resultados para “${esc(q)}”</h1><div class="grid">${r.map(card).join("")||"<p>Nada encontrado.</p>"}</div>`)}
+function route(){const seg=location.pathname.replace(/^\/wiki\/?/,"").split("/").filter(Boolean);
+ if(!seg.length)return home();if(seg[0]==="busca")return searchV(new URLSearchParams(location.search).get("q")||"");
+ if(seg.length===1){const c=D.categories.find(c=>c.slug===seg[0]);return c?catV(c):nf()}
+ const p=D.pages.find(p=>url(p)==="/wiki/"+seg.join("/"));if(p)document.title=p.title+" — "+s.nome;return p?pageV(p):nf()}
+fetch("/api/wiki/site").then(r=>r.json()).then(d=>{D=d;apply();head();$("#mn").innerHTML=route()}).catch(()=>{$("#mn").innerHTML=box("<h1>Não foi possível carregar a Wiki.</h1><p>Tente novamente em instantes.</p>")});
+</script></body></html>

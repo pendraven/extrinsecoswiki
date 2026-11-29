@@ -1,0 +1,22 @@
+[build]
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/wiki"
+  to = "/wiki.html"
+  status = 200
+
+[[redirects]]
+  from = "/wiki/*"
+  to = "/wiki.html"
+  status = 200
+
+[[redirects]]
+  from = "/painel-administrativo"
+  to = "/painel.html"
+  status = 200
